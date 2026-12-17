@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#090b0e">
+  <title>LSF Tombola</title>
+  <link rel="icon" href="/emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/create.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/emblem.svg" alt="" width="40" height="40"><span>LSF<i>-</i>Tombola</span></a>
+  </header>
+
+  <main class="page create">
+    <form id="form" class="create-form" novalidate>
+      <h1>Nouvelle tombola</h1>
+
+      <div class="field">
+        <label for="title">Nom de la tombola</label>
+        <input id="title" name="title" maxlength="80" autocomplete="off" placeholder="Grande tombola du vendredi">
+      </div>
+
+      <fieldset class="field">
+        <legend>Lots à gagner</legend>
+        <ol id="prizes" class="todo"></ol>
+        <div class="todo-add">
+          <input id="new-prize" maxlength="120" autocomplete="off" placeholder="Ajouter un lot" aria-label="Ajouter un lot">
+          <button type="button" id="add-prize" class="button">Ajouter</button>
+        </div>
+      </fieldset>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="price">Prix du ticket</label>
+          <div class="input-unit">
+            <input id="price" name="price" type="number" inputmode="numeric" min="0" step="1" value="500">
+            <span aria-hidden="true">$</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="max">Tickets max par personne</label>
+          <div class="max-row">
+            <input id="max" name="max" type="number" inputmode="numeric" min="1" step="1" value="5">
+            <label class="switch"><input id="unlimited" type="checkbox"><span></span>Illimité</label>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Durée du lien</legend>
+        <div class="segments">
+          <label><input type="radio" name="hours" value="1"><span>1 h</span></label>
+          <label><input type="radio" name="hours" value="3"><span>3 h</span></label>
+          <label><input type="radio" name="hours" value="6"><span>6 h</span></label>
+          <label><input type="radio" name="hours" value="12"><span>12 h</span></label>
+          <label><input type="radio" name="hours" value="24" checked><span>24 h</span></label>
+        </div>
+        <p class="help">À la fin de cette durée, la tombola et ses participants sont effacés.</p>
+      </fieldset>
+
+      <p id="error" class="notice error" role="alert" hidden></p>
+      <button class="button primary large" id="submit">Créer la tombola</button>
+    </form>
+
+    <aside class="create-side">
+      <div class="ticket" aria-hidden="true">
+        <div class="ticket-body">
+          <img src="/emblem.svg" alt="" width="44" height="44">
+          <strong id="pv-title"></strong>
+          <span id="pv-prizes"></span>
+        </div>
+        <div class="ticket-stub">
+          <b id="pv-price"></b>
+          <span>le ticket</span>
+          <small id="pv-max"></small>
+        </div>
+      </div>
+
+      <section id="mine" class="panel" hidden>
+        <h2>Mes tombolas en cours</h2>
+        <ul id="mine-list" class="mine"></ul>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

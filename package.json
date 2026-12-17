@@ -1,0 +1,13 @@
+{
+  "name": "lsf-tombola",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Organisation de tombolas : liens temporaires, participants et tirage au sort lot par lot.",
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "test": "node --test tests/*.test.js",
+    "deploy": "node scripts/deploy.js"
+  }
+}

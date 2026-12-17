@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#090b0e">
+  <title>LSF Tombola</title>
+  <link rel="icon" href="/emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/raffle.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/emblem.svg" alt="" width="40" height="40"><span>LSF<i>-</i>Tombola</span></a>
+    <span id="offline" class="offline" role="status" hidden>Reconnexion…</span>
+  </header>
+
+  <main id="gone" class="page gone" hidden>
+    <img src="/emblem.svg" alt="" width="96" height="96">
+    <h1>Lien expiré</h1>
+    <p id="gone-text">Cette tombola n’existe pas ou son lien a expiré.</p>
+    <a class="button primary" href="/">Créer une tombola</a>
+  </main>
+
+  <main id="raffle" class="page raffle" hidden>
+    <div class="raffle-head">
+      <div>
+        <h1 id="title"></h1>
+        <p id="rules" class="rules"></p>
+      </div>
+      <div class="countdown"><b id="countdown"></b><span>avant la fin du lien</span></div>
+    </div>
+
+    <section id="links" class="links" hidden>
+      <div>
+        <label for="public-link">Lien à partager</label>
+        <div class="copy"><input id="public-link" readonly><button class="button" data-copy="public-link">Copier</button></div>
+        <p class="help">Les visiteurs voient les lots, les participants et les tirages en direct.</p>
+      </div>
+      <div>
+        <label for="admin-link">Lien d’organisateur, à garder pour vous</label>
+        <div class="copy"><input id="admin-link" type="password" readonly><button class="button" data-copy="admin-link">Copier</button></div>
+        <p class="help">Il permet de gérer la tombola depuis un autre appareil.</p>
+      </div>
+    </section>
+
+    <dl class="stats">
+      <div><dt>Participants en jeu</dt><dd id="s-people"></dd></div>
+      <div><dt>Tickets vendus</dt><dd id="s-tickets"></dd></div>
+      <div><dt>Cagnotte</dt><dd id="s-pot"></dd></div>
+      <div><dt>Lots restants</dt><dd id="s-prizes"></dd></div>
+    </dl>
+
+    <section class="stage" id="stage" aria-label="Tirage au sort">
+      <p class="stage-prize"><span id="stage-label"></span><strong id="stage-prize"></strong></p>
+      <div class="reel" id="reel" aria-hidden="true"><div class="reel-track" id="track"></div></div>
+      <p class="stage-result" id="result" role="status"></p>
+      <div id="stage-admin" class="stage-admin" hidden>
+        <button class="button primary large" id="draw">Lancer le tirage</button>
+        <p class="help" id="draw-help"></p>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Lots</h2>
+          <button class="button small" id="copy-results" hidden>Copier les résultats</button>
+        </div>
+        <ol id="prizes" class="prizes"></ol>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Participants</h2></div>
+        <form id="add" class="add" novalidate hidden>
+          <div class="field"><label for="first">Prénom</label><input id="first" maxlength="40" autocomplete="off"></div>
+          <div class="field"><label for="last">Nom</label><input id="last" maxlength="40" autocomplete="off"></div>
+          <div class="field tickets"><label for="tickets">Tickets</label><input id="tickets" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+          <button class="button primary">Ajouter</button>
+        </form>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <input id="search" class="search" type="search" placeholder="Rechercher un participant" aria-label="Rechercher un participant" hidden>
+        <ul id="people" class="people"></ul>
+        <p id="people-empty" class="empty"></p>
+      </section>
+    </div>
+
+    <p id="danger" class="danger" hidden><button class="link-button" id="delete">Supprimer cette tombola</button></p>
+  </main>
+
+  <dialog id="confirm">
+    <h2>Supprimer cette tombola ?</h2>
+    <p>Le lien cessera de fonctionner et les participants et résultats seront effacés. Cette action est définitive.</p>
+    <form method="dialog">
+      <button class="button" value="no">Annuler</button>
+      <button class="button danger-button" value="yes">Supprimer</button>
+    </form>
+  </dialog>
+</body>
+</html>
